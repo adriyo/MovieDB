@@ -1,0 +1,62 @@
+# Kotlin Toolchain / Amper & Build Outputs
+build/
+.kotlin/
+.gradle/
+caches/
+*.class
+*.dex
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+
+# Local Configuration & Secrets (Do not commit)
+build-config/local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# IDEs & Editors (IntelliJ IDEA, Fleet, Android Studio, VS Code)
+.idea/
+*.iml
+*.ipr
+*.iws
+.fleet/
+.vscode/
+.junie/
+out/
+
+# Android Packaging
+*.apk
+*.ap_
+*.aab
+
+# iOS & Xcode (Keep project.pbxproj & xcshareddata)
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+*.xcworkspace/*
+!*.xcworkspace/contents.xcworkspacedata
+!*.xcworkspace/xcshareddata/
+xcuserdata/
+*.xcuserstate
+*.xcscheme
+*.gcno
+WorkspaceSettings.xcsettings
+DerivedData/
+Pods/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager (if used alongside KMP)
+.build/
+Packages/
+Package.resolved
+.swiftpm/
+
+# macOS & Windows OS Files
+.DS_Store
+Thumbs.db

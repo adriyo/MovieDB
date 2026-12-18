@@ -1,0 +1,4 @@
+<resources>
+    <string name="cd_back_app_bar">Back icon to return to previous page</string>
+    <string name="cd_icon_play_video">Play icon over movie poster</string>
+</resources>

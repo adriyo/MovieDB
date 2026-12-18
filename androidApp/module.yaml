@@ -1,0 +1,16 @@
+product: android/app
+
+dependencies:
+  - //shared
+  - $libs.androidx.activity.compose
+  - $compose.preview
+  - $compose.uiTooling
+  - $libs.kotlinx.serialization.json
+  - $libs.datastore.preferences.core
+  - $libs.androidx.core.splashscreen
+
+settings:
+  compose: enabled
+  android:
+    namespace: com.adriyoutomo.moviedb
+    applicationId: com.adriyoutomo.moviedb

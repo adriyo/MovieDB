@@ -1,0 +1,10 @@
+tasks:
+  generate:
+    action: !com.adriyo.generateSources
+      propertiesFile: ${module.rootDir}/../build-config/local.properties
+      generatedSourceDir: ${taskOutputDir}
+
+generated:
+  sources:
+    - language: kotlin
+      directory: ${tasks.generate.action.generatedSourceDir}
