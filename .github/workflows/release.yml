@@ -1,0 +1,108 @@
+name: Build and Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Prepare local.properties
+        run: |
+          mkdir -p build-config
+          if [ -n "${{ secrets.ENV_BASE64 }}" ]; then
+            echo "${{ secrets.ENV_BASE64 }}" | base64 -d > build-config/local.properties
+          else
+            cp build-config/local.properties.template build-config/local.properties
+          fi
+
+      - name: Make Kotlin wrapper executable
+        run: chmod +x kotlin
+
+      - name: Run tests
+        run: ./kotlin test -m shared
+
+  build-and-release:
+    name: Build and Release
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Prepare local.properties
+        run: |
+          mkdir -p build-config
+          if [ -n "${{ secrets.ENV_BASE64 }}" ]; then
+            echo "${{ secrets.ENV_BASE64 }}" | base64 -d > build-config/local.properties
+          else
+            cp build-config/local.properties.template build-config/local.properties
+          fi
+
+      - name: Make Kotlin wrapper executable
+        run: chmod +x kotlin
+
+      - name: Build release APK
+        run: ./kotlin build -m androidApp -v release
+
+      - name: Locate APK
+        id: apk
+        run: |
+          APK_PATH=$(find build -name '*release*.apk' ! -name '*unsigned*' | head -n 1)
+          if [ -z "$APK_PATH" ]; then
+            echo "No release APK found" >&2
+            exit 1
+          fi
+          NEW_PATH="$(dirname "$APK_PATH")/moviedb-${GITHUB_REF_NAME}.apk"
+          mv "$APK_PATH" "$NEW_PATH"
+          echo "path=$NEW_PATH" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$NEW_PATH")" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: ${{ steps.apk.outputs.path }}
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.apk.outputs.path }}
+          generate_release_notes: true
+          name: ${{ github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -14,7 +14,7 @@ replay_pid*
 
 # Local Configuration & Secrets (Do not commit)
 build-config/local.properties
-keystore.properties
+androidApp/keystore.properties
 *.jks
 *.keystore
 
@@ -60,3 +60,7 @@ Package.resolved
 # macOS & Windows OS Files
 .DS_Store
 Thumbs.db
+
+# Allow the dummy keystore used for CI
+!androidApp/dummy_key.jks
+!androidApp/keystore.properties

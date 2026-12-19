@@ -14,3 +14,6 @@ settings:
   android:
     namespace: com.adriyoutomo.moviedb
     applicationId: com.adriyoutomo.moviedb
+    signing:
+      enabled: true
+      propertiesFile: ./keystore.properties
